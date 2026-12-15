@@ -1,0 +1,63 @@
+﻿@model JobPortalSystem.Models.CompanyProfile
+
+@{
+    ViewData["Title"] = "Company Profile";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Company Profile Setup</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                    }
+
+                    <form asp-action="Index" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="CompanyName" class="form-label fw-bold"></label>
+                            <input asp-for="CompanyName" class="form-control" placeholder="e.g. TechSoft Solutions" />
+                            <span asp-validation-for="CompanyName" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Industry" class="form-label fw-bold"></label>
+                                <input asp-for="Industry" class="form-control" placeholder="e.g. IT / Software, Banking" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Location" class="form-label fw-bold"></label>
+                                <input asp-for="Location" class="form-control" placeholder="e.g. Lahore, Remote" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Website" class="form-label fw-bold"></label>
+                            <input asp-for="Website" class="form-control" placeholder="https://example.com" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Apni company ke baare mein mukhtasar maloomat likhein..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary px-4">Save Company Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

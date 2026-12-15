@@ -1,0 +1,67 @@
+﻿@model IEnumerable<JobPortalSystem.Models.Vacancy>
+
+@{
+    ViewData["Title"] = "Browse Jobs";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Available Jobs</h2>
+        @if (User.IsInRole("Employer"))
+        {
+            <a asp-action="Create" class="btn btn-primary">+ Post a New Job</a>
+        }
+    </div>
+
+    <form asp-action="Index" method="get" class="row g-2 mb-4 bg-light p-3 rounded border">
+        <div class="col-md-6">
+            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search by job title, company, or location..." />
+        </div>
+        <div class="col-md-4">
+            <select name="jobType" class="form-select">
+                <option value="">All Job Types</option>
+                <option value="Full-Time" selected="@(ViewData["CurrentJobType"]?.ToString() == "Full-Time")">Full-Time</option>
+                <option value="Part-Time" selected="@(ViewData["CurrentJobType"]?.ToString() == "Part-Time")">Part-Time</option>
+                <option value="Remote" selected="@(ViewData["CurrentJobType"]?.ToString() == "Remote")">Remote</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-dark">Search</button>
+        </div>
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Abhi koi active job post nahi hui hai.</div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var job in Model)
+            {
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <h5 class="card-title text-primary">@job.Title</h5>
+                                <span class="badge bg-secondary align-self-start">@job.JobType</span>
+                            </div>
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                @(job.CompanyProfile?.CompanyName ?? "Company") &bull; @job.Location
+                            </h6>
+                            <p class="card-text text-truncate">@job.Description</p>
+                            @if (!string.IsNullOrEmpty(job.SalaryRange))
+                            {
+                                <p class="mb-2"><strong>Salary:</strong> @job.SalaryRange</p>
+                            }
+                        </div>
+                        <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                            <small class="text-muted">Posted: @job.PostedDate.ToString("dd MMM yyyy")</small>
+                            <a asp-action="Details" asp-route-id="@job.Id" class="btn btn-sm btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

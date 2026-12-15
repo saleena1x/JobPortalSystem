@@ -1,0 +1,36 @@
+﻿@model JobPortalSystem.Models.Vacancy
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="mb-0 text-primary">@Model.Title</h3>
+                <small class="text-muted">
+                    @(Model.CompanyProfile?.CompanyName ?? "Company") &bull; @Model.Location
+                </small>
+            </div>
+            <span class="badge bg-primary fs-6">@Model.JobType</span>
+        </div>
+        <div class="card-body">
+            @if (!string.IsNullOrEmpty(Model.SalaryRange))
+            {
+                <p><strong>Salary Range:</strong> @Model.SalaryRange</p>
+            }
+            <p><strong>Posted On:</strong> @Model.PostedDate.ToString("dd MMM yyyy")</p>
+            <hr />
+            <h5>Job Description</h5>
+            <p style="white-space: pre-line;">@Model.Description</p>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-between">
+            <a asp-action="Index" class="btn btn-outline-secondary">Back to All Jobs</a>
+            @if (User.IsInRole("Applicant"))
+            {
+                <span class="text-muted align-self-center"><em>(Apply feature Day 4 mein add hoga)</em></span>
+            }
+        </div>
+    </div>
+</div>
