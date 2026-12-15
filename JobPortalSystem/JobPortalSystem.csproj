@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>aspnet-JobPortalSystem-54a8fede-56c3-499b-9804-fef9125b596e</UserSecretsId>
+	  <NoWarn>NU1902</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
