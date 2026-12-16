@@ -29,7 +29,9 @@
             <a asp-action="Index" class="btn btn-outline-secondary">Back to All Jobs</a>
             @if (User.IsInRole("Applicant"))
             {
-                <span class="text-muted align-self-center"><em>(Apply feature Day 4 mein add hoga)</em></span>
+                <a asp-controller="JobApplications" asp-action="Apply" asp-route-vacancyId="@Model.Id" class="btn btn-success">
+                    Apply Now &amp; Upload CV
+                </a>
             }
         </div>
     </div>

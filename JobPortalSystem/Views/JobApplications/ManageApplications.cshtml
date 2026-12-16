@@ -1,0 +1,68 @@
+﻿@model IEnumerable<JobPortalSystem.Models.JobApplication>
+
+@{
+    ViewData["Title"] = "Manage Applications";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Applications for: <span class="text-primary">@ViewBag.VacancyTitle</span></h2>
+        <a asp-controller="Vacancies" asp-action="MyJobs" class="btn btn-outline-secondary">Back to My Jobs</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Is job par abhi tak kisi candidate ne apply nahi kiya hai.</div>
+    }
+    else
+    {
+        <table class="table table-bordered bg-white align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Email &amp; Phone</th>
+                    <th>Cover Letter</th>
+                    <th>CV</th>
+                    <th>Current Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var app in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@app.FullName</td>
+                        <td>
+                            <div>@app.Applicant?.Email</div>
+                            <small class="text-muted">@app.Phone</small>
+                        </td>
+                        <td>@(string.IsNullOrEmpty(app.CoverLetter) ? "-" : app.CoverLetter)</td>
+                        <td>
+                            <a href="@app.CvFilePath" target="_blank" class="btn btn-sm btn-primary">Download CV</a>
+                        </td>
+                        <td><span class="badge bg-secondary">@app.Status</span></td>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post" class="d-flex gap-1">
+                                <input type="hidden" name="id" value="@app.Id" />
+                                <select name="status" class="form-select form-select-sm">
+                                    <option value="Submitted" selected="@(app.Status == "Submitted")">Submitted</option>
+                                    <option value="Under Review" selected="@(app.Status == "Under Review")">Under Review</option>
+                                    <option value="Shortlisted" selected="@(app.Status == "Shortlisted")">Shortlisted</option>
+                                    <option value="Interview" selected="@(app.Status == "Interview")">Interview</option>
+                                    <option value="Hired" selected="@(app.Status == "Hired")">Hired</option>
+                                    <option value="Rejected" selected="@(app.Status == "Rejected")">Rejected</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-success">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

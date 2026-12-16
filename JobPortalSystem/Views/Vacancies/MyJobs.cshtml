@@ -30,6 +30,7 @@
                     <th>Salary</th>
                     <th>Posted Date</th>
                     <th>Status</th>
+                    <th>Applications</th>
                 </tr>
             </thead>
             <tbody>
@@ -45,6 +46,11 @@
                             <span class="badge @(item.IsActive ? "bg-success" : "bg-secondary")">
                                 @(item.IsActive ? "Active" : "Closed")
                             </span>
+                        </td>
+                        <td>
+                            <a asp-controller="JobApplications" asp-action="ManageApplications" asp-route-vacancyId="@item.Id" class="btn btn-sm btn-outline-primary">
+                                View Applications
+                            </a>
                         </td>
                     </tr>
                 }

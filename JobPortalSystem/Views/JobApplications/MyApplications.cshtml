@@ -1,0 +1,55 @@
+﻿@model IEnumerable<JobPortalSystem.Models.JobApplication>
+
+@{
+    ViewData["Title"] = "My Applications";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">My Job Applications</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["WarningMessage"] != null)
+    {
+        <div class="alert alert-warning">@TempData["WarningMessage"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Aapne abhi tak kisi job par apply nahi kiya. <a asp-controller="Vacancies" asp-action="Index">Browse Jobs</a> par ja kar apply karein!
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Applied Date</th>
+                    <th>CV</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Vacancies" asp-action="Details" asp-route-id="@item.VacancyId">
+                                @item.Vacancy?.Title
+                            </a>
+                        </td>
+                        <td>@item.Vacancy?.CompanyProfile?.CompanyName</td>
+                        <td>@item.AppliedDate.ToString("dd MMM yyyy")</td>
+                        <td><a href="@item.CvFilePath" target="_blank" class="btn btn-sm btn-outline-primary">View CV</a></td>
+                        <td><span class="badge bg-info text-dark">@item.Status</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
