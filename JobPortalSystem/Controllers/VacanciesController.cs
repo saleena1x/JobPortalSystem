@@ -18,31 +18,39 @@ namespace JobPortalSystem.Controllers
             _userManager = userManager;
         }
 
-        // GET: Vacancies (Sab users / Applicants active jobs dekh sakte hain)
-        public async Task<IActionResult> Index(string? searchString, string? jobType)
+        // GET: Vacancies (Browse Jobs with Search & Filters)
+        public async Task<IActionResult> Index(string? searchTitle, string? searchLocation, string? jobType)
         {
-            var vacancies = _context.Vacancies
+            var query = _context.Vacancies
                 .Include(v => v.CompanyProfile)
                 .Where(v => v.IsActive)
                 .AsQueryable();
 
-            if (!string.IsNullOrWhiteSpace(searchString))
+            if (!string.IsNullOrWhiteSpace(searchTitle))
             {
-                vacancies = vacancies.Where(v =>
-                    v.Title.Contains(searchString) ||
-                    v.Location.Contains(searchString) ||
-                    (v.CompanyProfile != null && v.CompanyProfile.CompanyName.Contains(searchString)));
+                query = query.Where(v => v.Title.Contains(searchTitle) ||
+                                         (v.CompanyProfile != null && v.CompanyProfile.CompanyName.Contains(searchTitle)));
+            }
+
+            if (!string.IsNullOrWhiteSpace(searchLocation))
+            {
+                query = query.Where(v => v.Location.Contains(searchLocation));
             }
 
             if (!string.IsNullOrWhiteSpace(jobType))
             {
-                vacancies = vacancies.Where(v => v.JobType == jobType);
+                query = query.Where(v => v.JobType == jobType);
             }
 
-            ViewData["CurrentFilter"] = searchString;
-            ViewData["CurrentJobType"] = jobType;
+            ViewBag.SearchTitle = searchTitle;
+            ViewBag.SearchLocation = searchLocation;
+            ViewBag.JobType = jobType;
 
-            return View(await vacancies.OrderByDescending(v => v.PostedDate).ToListAsync());
+            var vacancies = await query
+                .OrderByDescending(v => v.PostedDate)
+                .ToListAsync();
+
+            return View(vacancies);
         }
 
         // GET: Vacancies/MyJobs (Sirf Employer apni post ki hui jobs dekhe)

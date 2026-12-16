@@ -13,26 +13,38 @@
         }
     </div>
 
-    <form asp-action="Index" method="get" class="row g-2 mb-4 bg-light p-3 rounded border">
-        <div class="col-md-6">
-            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search by job title, company, or location..." />
-        </div>
-        <div class="col-md-4">
-            <select name="jobType" class="form-select">
-                <option value="">All Job Types</option>
-                <option value="Full-Time" selected="@(ViewData["CurrentJobType"]?.ToString() == "Full-Time")">Full-Time</option>
-                <option value="Part-Time" selected="@(ViewData["CurrentJobType"]?.ToString() == "Part-Time")">Part-Time</option>
-                <option value="Remote" selected="@(ViewData["CurrentJobType"]?.ToString() == "Remote")">Remote</option>
-            </select>
-        </div>
-        <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-dark">Search</button>
+    <form method="get" asp-controller="Vacancies" asp-action="Index" class="card card-body bg-light mb-4 shadow-sm">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-bold mb-1">Job Title or Company</label>
+                <input type="text" name="searchTitle" value="@ViewBag.SearchTitle" class="form-control" placeholder="e.g. ASP.NET, Developer..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold mb-1">Location</label>
+                <input type="text" name="searchLocation" value="@ViewBag.SearchLocation" class="form-control" placeholder="e.g. Lahore, Remote..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold mb-1">Job Type</label>
+                <select name="jobType" class="form-select">
+                    <option value="">All Types</option>
+                    <option value="Full-Time" selected="@(ViewBag.JobType == "Full-Time")">Full-Time</option>
+                    <option value="Part-Time" selected="@(ViewBag.JobType == "Part-Time")">Part-Time</option>
+                    <option value="Remote" selected="@(ViewBag.JobType == "Remote")">Remote</option>
+                    <option value="Internship" selected="@(ViewBag.JobType == "Internship")">Internship</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-1">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+                <a asp-controller="Vacancies" asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+            </div>
         </div>
     </form>
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">Abhi koi active job post nahi hui hai.</div>
+        <div class="alert alert-warning">
+            Aapki search ke mutabiq koi job nahi mili. <strong>Reset</strong> par click kar ke saari jobs dekhein.
+        </div>
     }
     else
     {
@@ -47,7 +59,7 @@
                                 <span class="badge bg-secondary align-self-start">@job.JobType</span>
                             </div>
                             <h6 class="card-subtitle mb-2 text-muted">
-                                @(job.CompanyProfile?.CompanyName ?? "Company") &bull; @job.Location
+                                @(job.CompanyProfile?.CompanyName ?? "Company") • @job.Location
                             </h6>
                             <p class="card-text text-truncate">@job.Description</p>
                             @if (!string.IsNullOrEmpty(job.SalaryRange))
